@@ -1,74 +1,125 @@
-# Student Grade Calculator
+## B.Tech SGPA Calculator
 
-A simple Java program that calculates a student's total marks, percentage, and grade based on marks entered for multiple subjects.
+A simple Java console application that calculates the **Semester Grade Point Average (SGPA)** of a B.Tech student using a **credit-based grading system**.
 
-## Features
+### Features
 
-- Input marks for multiple subjects (up to 10)
-- Calculates total marks and percentage
-- Assigns grade based on percentage
-- Handles invalid input with error messages
-- Shows pass/fail status
+- **Input number of subjects** (1–11)
+- **Per‑subject inputs**:
+  - Credits for each subject (0–4)
+  - Letter grade for each subject (`O, A+, A, B+, B, C, F`)
+- **Automatic mapping** of grade to grade‑points
+- **Computes**:
+  - Total credits entered
+  - Sum of `credit × gradePoint`
+  - Final SGPA
+- **Grade validation** with clear error messages for invalid entries
+- **Pass/Fail status** based on SGPA (Pass if SGPA ≥ 5.0)
+- Warns if total entered credits differ from the expected semester total (20 credits)
 
-## Grade Scale
+### Grade–Point Mapping
 
-| Percentage | Grade |
-|------------|-------|
-| 90% and above | O (Outstanding) |
-| 80% - 89% | A+ (Excellent) |
-| 70% - 79% | A (Very Good) |
-| 60% - 69% | B+ (Good) |
-| 50% - 59% | B (Pass) |
-| 40% - 49% | C (Below Average) |
-| Below 40% | F (Fail) |
+| Grade | Description   | Grade Point |
+|-------|---------------|------------:|
+| O     | Outstanding   | 10          |
+| A+    | Excellent     | 9           |
+| A     | Very Good     | 8           |
+| B+    | Good          | 7           |
+| B     | Pass          | 6           |
+| C     | Below Average | 5           |
+| F     | Fail          | 0           |
 
-## How to Run
+### How to Run
 
-1. Make sure you have Java installed on your computer
-2. Open terminal/command prompt
-3. Navigate to the project folder
-4. Compile the program:
+1. Make sure you have **Java** (JDK) installed on your computer.
+2. Open **Command Prompt/Terminal**.
+3. Navigate to the project folder:
+   ```bash
+   cd path/to/StudentGradeCalculator
    ```
-   javac StudentGradeCalculator.java
+4. Compile the program:
+   ```bash
+   javac SGPACalculator.java
    ```
 5. Run the program:
+   ```bash
+   java SGPACalculator
    ```
-   java StudentGradeCalculator
-   ```
 
-## Sample Output
+### Sample Output
 
+```text
+===== B.TECH SGPA CALCULATOR =====
+
+Enter number of subjects (1-11): 10
+
+Enter details for each subject:
+(Grade must be one of: O, A+, A, B+, B, C, F)
+
+Subject 1:
+  Enter credits (0-4): 4
+  Enter grade (O, A+, A, B+, B, C, F): O
+
+Subject 2:
+  Enter credits (0-4): 3
+  Enter grade (O, A+, A, B+, B, C, F): A
+
+Subject 3:
+  Enter credits (0-4): 3
+  Enter grade (O, A+, A, B+, B, C, F): A+
+
+Subject 4:
+  Enter credits (0-4): 3
+  Enter grade (O, A+, A, B+, B, C, F): O
+
+Subject 5:
+  Enter credits (0-4): 2
+  Enter grade (O, A+, A, B+, B, C, F): O
+
+Subject 6:
+  Enter credits (0-4): 0
+  Enter grade (O, A+, A, B+, B, C, F): A
+
+Subject 7:
+  Enter credits (0-4): 1
+  Enter grade (O, A+, A, B+, B, C, F): O
+
+Subject 8:
+  Enter credits (0-4): 2
+  Enter grade (O, A+, A, B+, B, C, F): O
+
+Subject 9:
+  Enter credits (0-4): 1
+  Enter grade (O, A+, A, B+, B, C, F): A+
+
+Subject 10:
+  Enter credits (0-4): 1
+  Enter grade (O, A+, A, B+, B, C, F): O
+
+SGPA REPORT CARD
+
+Subject-wise Details:
+Sub	Credits	Grade	Grade Point	Credit×Point
+1	4	O	10		40
+2	3	A	8		24
+3	3	A+	9		27
+4	3	O	10		30
+5	2	O	10		20
+6	0	A	8		0
+7	1	O	10		10
+8	2	O	10		20
+9	1	A+	9		9
+10	1	O	10		10
+
+Total Credits             : 20
+Semester SGPA             : 9.50
+Status                    : PASSED
+
+Thank you for using the SGPA Calculator!
 ```
-===== STUDENT GRADE CALCULATOR =====
 
-Enter number of subjects (1-10): 3
+### Technologies Used
 
-Enter marks for each subject (0-100):
-  Subject 1: 85
-  Subject 2: 90
-  Subject 3: 78
-
-========== YOUR RESULT ==========
-
-Subject-wise Marks:
-  Subject 1: 85/100
-  Subject 2: 90/100
-  Subject 3: 78/100
-
----------------------------------
-Total Marks  : 253/300
-Percentage   : 84.33%
-Grade        : A+ (Excellent)
-=================================
-
-Status: PASSED
-
-Thank you for using Student Grade Calculator!
-```
-
-## Technologies Used
-
-- Java
-- Scanner class for user input
-- Exception handling for input validation
-
+- **Java**
+- **Scanner** class for user input
+- **Exception handling** for robust input validation
